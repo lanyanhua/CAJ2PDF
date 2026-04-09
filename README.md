@@ -7,9 +7,19 @@
 ## 说明
 
 - 主路径为 **Linux**；macOS / Windows 请用 Docker。
-- `vendor/cnkiexpress-runtime/` 为裁剪后的最小运行时；其中 `libreaderex_x64.so` 以 **`libreaderex_x64.so.gz`** 形式入库（gzip，约 61MB），克隆后 Docker 构建会解压，本地直跑则首次使用时解压到同目录 `.so`（已 gitignore）。
+- **直接使用镜像（推荐）**：从 Docker Hub 拉取即可运行，无需克隆仓库或本地构建。镜像：[lanyanhua1216/cnki-caj2pdf](https://hub.docker.com/r/lanyanhua1216/cnki-caj2pdf)。
+- 若从源码构建：`vendor/cnkiexpress-runtime/` 为裁剪后的最小运行时；其中 `libreaderex_x64.so` 以 **`libreaderex_x64.so.gz`** 形式入库（gzip，约 61MB），克隆后 Docker 构建会解压，本地直跑则首次使用时解压到同目录 `.so`（已 gitignore）。
 
 ## 快速开始（Docker）
+
+拉取并运行（`linux/amd64`）：
+
+```bash
+docker pull lanyanhua1216/cnki-caj2pdf:latest
+docker run --rm --platform=linux/amd64 -p 3000:3000 -v "$PWD/data:/data" --name cnki-caj2pdf lanyanhua1216/cnki-caj2pdf:latest
+```
+
+从本仓库本地构建（可选）：
 
 ```bash
 docker build --platform=linux/amd64 -t cnki-caj2pdf:latest .

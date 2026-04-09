@@ -1,0 +1,334 @@
+:root {
+  --bg: #f5efe4;
+  --panel: rgba(255, 251, 245, 0.78);
+  --panel-strong: #fffaf2;
+  --text: #1d140f;
+  --muted: #6d5a4d;
+  --line: rgba(73, 49, 31, 0.16);
+  --accent: #c95a1a;
+  --accent-strong: #9b3d09;
+  --success: #116149;
+  --error: #a12e24;
+  --shadow: 0 20px 60px rgba(80, 43, 18, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(226, 157, 72, 0.28), transparent 28%),
+    radial-gradient(circle at right center, rgba(178, 74, 35, 0.2), transparent 24%),
+    linear-gradient(135deg, #f7f0e6 0%, #f1e4d4 48%, #efe5dd 100%);
+}
+
+code {
+  font-family: "SFMono-Regular", "SF Mono", Consolas, monospace;
+}
+
+.page-shell {
+  width: min(1160px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 36px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255, 248, 239, 0.92), rgba(247, 229, 208, 0.8));
+  box-shadow: var(--shadow);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -50px -50px auto;
+  width: 240px;
+  height: 240px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(201, 90, 26, 0.28), transparent 70%);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 10ch;
+  font-size: clamp(40px, 7vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.hero-copy {
+  margin: 20px 0 0;
+  max-width: 640px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.hero-meta span,
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(155, 61, 9, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.panel {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.panel-head p {
+  margin: 10px 0 0;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.upload-form {
+  margin-top: 24px;
+}
+
+.dropzone {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  min-height: 280px;
+  padding: 28px;
+  border: 1.5px dashed rgba(155, 61, 9, 0.28);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 245, 234, 0.9)),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(201, 90, 26, 0.08));
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.dropzone:hover,
+.dropzone.is-dragover {
+  transform: translateY(-2px);
+  border-color: rgba(201, 90, 26, 0.72);
+  box-shadow: 0 18px 40px rgba(201, 90, 26, 0.12);
+}
+
+.dropzone input {
+  display: none;
+}
+
+.dropzone-title {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.dropzone-hint {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.file-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+}
+
+.summary-label {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.summary-value {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.file-list {
+  margin: 12px 0 0;
+  padding: 14px 18px 14px 28px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.file-list li {
+  margin: 6px 0;
+}
+
+.download-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.download-links .download-item {
+  margin-top: 0;
+  width: 100%;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 16px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-button {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  box-shadow: 0 16px 30px rgba(155, 61, 9, 0.24);
+}
+
+.primary-button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.secondary-button {
+  color: var(--accent-strong);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(155, 61, 9, 0.18);
+}
+
+.status-card {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel-strong);
+}
+
+.status-card[data-state="success"] .status-tag {
+  color: var(--success);
+  border-color: rgba(17, 97, 73, 0.22);
+}
+
+.status-card[data-state="error"] .status-tag {
+  color: var(--error);
+  border-color: rgba(161, 46, 36, 0.24);
+}
+
+.status-text {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.tips {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0 0;
+}
+
+.tips div {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.tips dt {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.tips dd {
+  margin: 0;
+  line-height: 1.7;
+}
+
+@media (max-width: 860px) {
+  .page-shell {
+    width: min(100% - 20px, 1160px);
+    padding: 20px 0 40px;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero,
+  .panel {
+    padding: 22px;
+  }
+
+  .dropzone {
+    min-height: 220px;
+  }
+
+  .file-summary {
+    grid-template-columns: 1fr;
+  }
+}

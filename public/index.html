@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAJ 转 PDF</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">CNKI CAJ2PDF</p>
+        <h1>把 CAJ 文件直接变成可下载的 PDF</h1>
+        <p class="hero-copy">
+          当前页面直接对接本服务的 <code>/convert</code> 接口。可选中多个 <code>.caj</code> 文件，将依次上传转换并触发 PDF 下载。
+        </p>
+        <div class="hero-meta">
+          <span>本地部署</span>
+          <span>多文件上传</span>
+          <span>直接下载 PDF</span>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="panel uploader-panel">
+          <div class="panel-head">
+            <h2>上传转换</h2>
+            <p>可同时选择多个 CAJ，浏览器以二进制依次请求 <code>/convert</code>。</p>
+          </div>
+
+          <form id="convert-form" class="upload-form">
+            <label for="caj-file" class="dropzone" id="dropzone">
+              <input
+                id="caj-file"
+                name="file"
+                type="file"
+                multiple
+                accept=".caj,application/octet-stream"
+              />
+              <span class="dropzone-title">拖拽多个 CAJ 到这里，或点击选择文件</span>
+              <span class="dropzone-hint">支持多选 `.caj`，按顺序逐个转换</span>
+            </label>
+
+            <div class="file-summary" id="file-summary" hidden>
+              <div>
+                <p class="summary-label">已选文件</p>
+                <p class="summary-value" id="file-count">0 个</p>
+              </div>
+              <div>
+                <p class="summary-label">合计大小</p>
+                <p class="summary-value" id="file-size">-</p>
+              </div>
+            </div>
+            <ul class="file-list" id="file-list" hidden></ul>
+
+            <button type="submit" class="primary-button" id="submit-button">开始转换</button>
+          </form>
+        </section>
+
+        <section class="panel status-panel">
+          <div class="panel-head">
+            <h2>转换状态</h2>
+            <p>每个文件转换成功后都会尝试触发 PDF 下载，也可在下方链接手动下载。</p>
+          </div>
+
+          <div class="status-card" id="status-card" data-state="idle">
+            <p class="status-tag" id="status-tag">待上传</p>
+            <p class="status-text" id="status-text">请选择至少一个 CAJ 文件后开始转换。</p>
+          </div>
+
+          <div id="download-links" class="download-links" hidden></div>
+
+          <dl class="tips">
+            <div>
+              <dt>接口地址</dt>
+              <dd>多文件时为多次 <code>POST /convert?filename=&lt;name&gt;</code>，每次请求体一个 CAJ</dd>
+            </div>
+            <div>
+              <dt>内容类型</dt>
+              <dd><code>application/octet-stream</code></dd>
+            </div>
+            <div>
+              <dt>运行方式</dt>
+              <dd>页面与 API 由同一个 Node 服务提供</dd>
+            </div>
+          </dl>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

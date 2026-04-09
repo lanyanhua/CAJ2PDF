@@ -1,0 +1,21 @@
+# 上游安装包体积大，不提交。
+vendor/cnkiexpress.deb
+
+# 大共享库解压产物（仓库只保留 libreaderex_x64.so.gz）。
+vendor/cnkiexpress-runtime/libreaderex_x64.so
+
+# 本地个人脚本，不纳入版本库。
+scripts/deploy-local-image.sh
+scripts/deploy-remote.sh
+
+# IDE 与系统杂项。
+.idea/
+.DS_Store
+.tmp_*
+
+# 运行时输入输出：只保留目录占位。
+data/in/*
+!data/in/.gitkeep
+data/out/*
+!data/out/.gitkeep
+data/work/

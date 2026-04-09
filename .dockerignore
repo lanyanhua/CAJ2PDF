@@ -1,0 +1,9 @@
+.DS_Store
+.tmp_*
+.idea
+data/work
+data/in/*
+!data/in/.gitkeep
+data/out/*
+!data/out/.gitkeep
+vendor/cnkiexpress.deb
